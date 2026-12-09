@@ -1,0 +1,75 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #f7f7f7;
+  color: #222;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  background: #111;
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+}
+
+.shoe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.shoe-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.shoe-card img,
+.shoe-placeholder {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+}
+
+.shoe-info {
+  padding: 0.75rem;
+}
+
+.shoe-info h3 {
+  margin: 0 0 0.25rem;
+}
+
+.shoe-brand {
+  margin: 0;
+  color: #666;
+}
+
+.shoe-price {
+  margin: 0.5rem 0 0;
+  font-weight: bold;
+}
+
+.message {
+  text-align: center;
+  padding: 2rem;
+}
+
+.error {
+  color: #b00020;
+}

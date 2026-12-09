@@ -306,3 +306,39 @@ a {
   cursor: pointer;
   font-size: 1rem;
 }
+
+.btn {
+  display: inline-block;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.checkout-form {
+  margin: 0;
+  max-width: none;
+}
+
+.order-summary {
+  margin-top: 0;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+}
+
+.total-line {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.success-card {
+  max-width: 520px;
+}

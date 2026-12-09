@@ -1,5 +1,6 @@
 const express = require('express');
 const Shoe = require('../models/Shoe');
+const { protect, adminOnly } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -9,7 +10,7 @@ function escapeRegex(text) {
 }
 
 // Add a new shoe
-router.post('/', async (req, res) => {
+router.post('/', protect, adminOnly, async (req, res) => {
   try {
     const shoe = await Shoe.create(req.body);
     res.status(201).json(shoe);
@@ -57,7 +58,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // Update a shoe
-router.put('/:id', async (req, res) => {
+router.put('/:id', protect, adminOnly, async (req, res) => {
   try {
     const shoe = await Shoe.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -73,7 +74,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // Delete a shoe
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', protect, adminOnly, async (req, res) => {
   try {
     const shoe = await Shoe.findByIdAndDelete(req.params.id);
     if (!shoe) {

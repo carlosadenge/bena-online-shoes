@@ -342,3 +342,52 @@ a {
 .success-card {
   max-width: 520px;
 }
+
+.order-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.order-date {
+  margin: 0.2rem 0 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.status {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.status-confirmed {
+  background: #d9e8ff;
+  color: #0b4a9e;
+}
+
+.status-delivered {
+  background: #d7f5dd;
+  color: #1b7a2f;
+}
+
+.status-cancelled {
+  background: #fbdcdc;
+  color: #b00020;
+}

@@ -9,6 +9,7 @@ import Register from './pages/Register';
 import ProtectedRoute from './components/ProtectedRoute';
 import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
+import MyOrders from './pages/MyOrders';
 
 function App() {
   return (
@@ -21,7 +22,7 @@ function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-                <Route
+        <Route
           path="/checkout"
           element={
             <ProtectedRoute>
@@ -30,6 +31,14 @@ function App() {
           }
         />
         <Route path="/order-success" element={<OrderSuccess />} />
+                <Route
+          path="/my-orders"
+          element={
+            <ProtectedRoute>
+              <MyOrders />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </>
   );

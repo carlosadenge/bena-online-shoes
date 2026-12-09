@@ -12,6 +12,8 @@ import OrderSuccess from './pages/OrderSuccess';
 import MyOrders from './pages/MyOrders';
 import AdminRoute from './components/AdminRoute';
 import AdminOrders from './pages/admin/AdminOrders';
+import AdminShoes from './pages/admin/AdminShoes';
+import ShoeForm from './pages/admin/ShoeForm';
 
 function App() {
   return (
@@ -46,6 +48,30 @@ function App() {
           element={
             <AdminRoute>
               <AdminOrders />
+            </AdminRoute>
+          }
+        />
+                <Route
+          path="/admin/shoes"
+          element={
+            <AdminRoute>
+              <AdminShoes />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/shoes/new"
+          element={
+            <AdminRoute>
+              <ShoeForm />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/shoes/:id/edit"
+          element={
+            <AdminRoute>
+              <ShoeForm />
             </AdminRoute>
           }
         />

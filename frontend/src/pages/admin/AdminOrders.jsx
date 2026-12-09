@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import AdminNav from '../../components/AdminNav';
 
 const API_URL = import.meta.env.VITE_API_URL;
 const STATUSES = ['pending', 'confirmed', 'delivered', 'cancelled'];
@@ -83,6 +84,7 @@ function AdminOrders() {
 
   return (
     <main className="container">
+      <AdminNav />
       <h1>Orders</h1>
 
       <div className="filters">

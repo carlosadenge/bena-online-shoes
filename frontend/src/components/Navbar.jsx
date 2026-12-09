@@ -1,6 +1,9 @@
 import { NavLink } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 function Navbar() {
+  const { totalItems } = useCart();
+
   return (
     <header className="navbar">
       <NavLink to="/" className="brand">
@@ -8,6 +11,7 @@ function Navbar() {
       </NavLink>
       <nav>
         <NavLink to="/">Shop</NavLink>
+        <NavLink to="/cart">Cart ({totalItems})</NavLink>
       </nav>
     </header>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -9,6 +10,8 @@ function ShoeDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedSize, setSelectedSize] = useState(null);
+    const { addToCart } = useCart();
+  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -35,6 +38,10 @@ function ShoeDetails() {
       ignore = true;
     };
   }, [id]);
+    function handleAddToCart() {
+    addToCart(shoe, selectedSize);
+    setAdded(true);
+  }
 
   if (loading) return <p className="message">Loading...</p>;
 
@@ -79,7 +86,10 @@ function ShoeDetails() {
                     key={size}
                     type="button"
                     className={size === selectedSize ? 'size selected' : 'size'}
-                    onClick={() => setSelectedSize(size)}
+                    onClick={() => {
+                      setSelectedSize(size);
+                      setAdded(false);
+                    }}
                   >
                     {size}
                   </button>
@@ -90,6 +100,19 @@ function ShoeDetails() {
                   ? `Selected size: ${selectedSize}`
                   : 'Please choose a size'}
               </p>
+              <button
+                type="button"
+                className="btn"
+                disabled={!selectedSize}
+                onClick={handleAddToCart}
+              >
+                Add to cart
+              </button>
+              {added && (
+                <p className="success">
+                  Added to cart. <Link to="/cart">View cart</Link>
+                </p>
+              )}
             </>
           )}
         </div>

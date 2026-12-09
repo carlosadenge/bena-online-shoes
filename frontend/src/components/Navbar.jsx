@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 
 function Navbar() {
   const { totalItems } = useCart();
-  const { user, isLoggedIn, logout } = useAuth();
+  const { user, isLoggedIn, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -23,6 +23,7 @@ function Navbar() {
 
         {isLoggedIn ? (
           <>
+            {isAdmin && <NavLink to="/admin/orders">Admin</NavLink>}
             <NavLink to="/my-orders">My orders</NavLink>
             <span className="nav-user">Hi, {user.name}</span>
             <button type="button" className="nav-button" onClick={handleLogout}>

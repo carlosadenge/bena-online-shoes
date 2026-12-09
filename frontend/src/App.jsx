@@ -10,6 +10,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
 import MyOrders from './pages/MyOrders';
+import AdminRoute from './components/AdminRoute';
+import AdminOrders from './pages/admin/AdminOrders';
 
 function App() {
   return (
@@ -31,12 +33,20 @@ function App() {
           }
         />
         <Route path="/order-success" element={<OrderSuccess />} />
-                <Route
+        <Route
           path="/my-orders"
           element={
             <ProtectedRoute>
               <MyOrders />
             </ProtectedRoute>
+          }
+        />
+                <Route
+          path="/admin/orders"
+          element={
+            <AdminRoute>
+              <AdminOrders />
+            </AdminRoute>
           }
         />
       </Routes>

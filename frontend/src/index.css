@@ -391,3 +391,29 @@ a {
   background: #fbdcdc;
   color: #b00020;
 }
+
+.customer-box {
+  background: #f3f3f3;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.customer-box p {
+  margin: 0.15rem 0;
+}
+
+.status-change {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.status-change select {
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  text-transform: capitalize;
+}

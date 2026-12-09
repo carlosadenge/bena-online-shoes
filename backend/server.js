@@ -2,12 +2,14 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const shoeRoutes = require('./routes/shoes');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = 5000;
 
 app.use(express.json());
 app.use('/api/shoes', shoeRoutes);
+app.use('/api/auth', authRoutes);
 
 app.get('/', (req, res) => {
   res.send('Bena Online Shoes API is running');

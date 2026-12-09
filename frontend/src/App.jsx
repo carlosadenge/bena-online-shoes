@@ -14,14 +14,17 @@ import AdminRoute from './components/AdminRoute';
 import AdminOrders from './pages/admin/AdminOrders';
 import AdminShoes from './pages/admin/AdminShoes';
 import ShoeForm from './pages/admin/ShoeForm';
+import Home from './pages/Home';
+import Footer from './components/Footer';
 
 function App() {
   return (
     <>
       <Navbar />
       <Routes>
-        <Route path="/" element={<Shop />} />
+        <Route path="/shop" element={<Shop />} />
         <Route path="/shoes/:id" element={<ShoeDetails />} />
+        <Route path="/" element={<Home />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
@@ -76,6 +79,7 @@ function App() {
           }
         />
       </Routes>
+      <Footer />
     </>
   );
 }

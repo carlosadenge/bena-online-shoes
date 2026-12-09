@@ -18,7 +18,7 @@ function Navbar() {
         Bena Online Shoes
       </NavLink>
       <nav>
-        <NavLink to="/">Shop</NavLink>
+        <NavLink to="/shop">Shop</NavLink>
         <NavLink to="/cart">Cart ({totalItems})</NavLink>
 
         {isLoggedIn ? (

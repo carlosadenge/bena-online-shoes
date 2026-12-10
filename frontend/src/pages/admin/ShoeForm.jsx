@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import AdminNav from '../../components/AdminNav';
 import { useAuth } from '../../context/AuthContext';
+import ImageUpload from '../../components/ImageUpload';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -217,14 +218,10 @@ function ShoeForm() {
             onChange={handleChange}
           />
 
-          <label htmlFor="imageUrl">Image link (optional)</label>
-          <input
-            id="imageUrl"
-            name="imageUrl"
-            type="url"
-            placeholder="https://..."
+                    <span className="field-label">Photo (optional)</span>
+          <ImageUpload
             value={form.imageUrl}
-            onChange={handleChange}
+            onChange={(url) => setForm((prev) => ({ ...prev, imageUrl: url }))}
           />
 
           <label htmlFor="description">Description (optional)</label>

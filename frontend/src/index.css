@@ -578,3 +578,45 @@ a {
     height: 260px;
   }
 }
+
+.field-label {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.dropzone {
+  border: 2px dashed #aaa;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  color: #555;
+  cursor: pointer;
+  background: #fafafa;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: #111;
+}
+
+.dropzone.dragging {
+  border-color: #111;
+  background: #eee;
+}
+
+.upload-preview {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 6px;
+}
+
+.upload-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}

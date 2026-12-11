@@ -83,6 +83,9 @@ function Cart() {
         <button type="button" className="link-button" onClick={clearCart}>
           Empty cart
         </button>
+        <Link to="/checkout" className="btn">
+          Proceed to Checkout
+        </Link>
       </div>
     </main>
   );

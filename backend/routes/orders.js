@@ -2,6 +2,7 @@ const express = require('express');
 const Order = require('../models/Order');
 const Shoe = require('../models/Shoe');
 const { protect, adminOnly } = require('../middleware/auth');
+const { sendOrderAlert } = require('../utils/notify');
 
 const router = express.Router();
 
@@ -72,7 +73,8 @@ router.post('/', protect, async (req, res) => {
       address,
       total,
     });
-
+        // Notify Bena. No await, so the customer is not kept waiting.
+    sendOrderAlert(order);
     res.status(201).json(order);
   } catch (err) {
     res.status(500).json({ message: err.message });
